@@ -1,0 +1,25 @@
+{% extends 'books/base.html' %}
+
+{% block content %}
+<h1>Categories</h1>
+<a href="{% url 'category_create' %}" class="btn btn-primary">Add Category</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for category in categories %}
+        <tr>
+            <td>{{ category.name }}</td>
+            <td>
+                <a href="{% url 'category_update' category.pk %}" class="btn btn-sm btn-secondary">Edit</a>
+                <a href="{% url 'category_delete' category.pk %}" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

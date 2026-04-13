@@ -1,0 +1,33 @@
+{% extends 'books/base.html' %}
+
+{% block content %}
+<h1>Books</h1>
+<a href="{% url 'book_create' %}" class="btn btn-primary">Add Book</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Publication Date</th>
+            <th>Category</th>
+            <th>Distribution Expenses</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for book in books %}
+        <tr>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.publication_date }}</td>
+            <td>{{ book.category.name }}</td>
+            <td>${{ book.distribution_expenses }}</td>
+            <td>
+                <a href="{% url 'book_update' book.pk %}" class="btn btn-sm btn-secondary">Edit</a>
+                <a href="{% url 'book_delete' book.pk %}" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'books/base.html' %}
+
+{% block content %}
+<h1>Import Books from CSV</h1>
+<form enctype="multipart/form-data" method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label for="csv_file" class="form-label">Select CSV file</label>
+        <input type="file" name="csv_file" accept=".csv" class="form-control" id="csv_file" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Import</button>
+</form>
+<p>CSV should have columns: title, author, publication_date, category, distribution_expenses</p>
+{% endblock %}
